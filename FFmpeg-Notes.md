@@ -210,3 +210,86 @@ b/s, 1k tbr, 1k tbn, 1k tbc
 由此資料，我們可以讀出。有一個 Audio 串流，在索引 0 的位置，codec 為 wmav2。它的取樣頻率為 48000 Hz，共 2 聲道，而格式為 PCM singed 16 bits。另外，有一個 Video 串流在索引 2 的位置，codec 為 wmv3 並加註為 Main Profile。影像解析度為 320x240、bitrate 為 327 kb/s，資料格式為 yuv420p。
 
 
+## 檢視影音封包內容
+
+ffprobe 還有個好用的參數是 -show_packets。它會將被 demuxer 解離後的 AVPacket 結構內的資訊輸出至 stdout 上。我們能透過幾個例子來發現檢視封包所帶來的好處，這對於您使用 FFmpeg 製作串流播放、處理工具相當有幫助。
+
+### AVPacket 資料識讀
+
+我們先由正常的例子開始觀察 -show_packets 的效果。在這裡我們採用 -show_packets 參數，並配合 head 指令避免它不停地印出訊息。要印多少行請依您能蒐集到足夠的資訊為主。
+
+```
+qty:~ qrtt1$ ffprobe -show_packets 'mmsh://livewmstream-ws.bbc.co.uk.edgestreams.net/reflector:43117?BBC-UID=444ec6a1ba7631ba53383dae61d9d54819d258e64080817404ff6496334ac9aa_n&amp;SSO2-UID=' | head -n 25
+ffprobe version 0.8.2, Copyright (c) 2007-2011 the FFmpeg developers
+  built on Aug 16 2011 23:33:05 with gcc 4.2.1 (Apple Inc. build 5666) (dot 3)
+  configuration: --disable-doc --disable-ffserver --disable-muxers --disable-avdevice --disable-postproc --disable-avfilter --disable-bsfs --disable-filters --disable-devices --disable-encoders --disable-asm --disable-bzlib --disable-zlib --prefix=/opt/ffmpeg
+  libavutil    51.  9. 1 / 51.  9. 1
+  libavcodec   53.  7. 0 / 53.  7. 0
+  libavformat  53.  4. 0 / 53.  4. 0
+  libswscale    2.  0. 0 /  2.  0. 0
+[asf @ 0x10104e000] Estimating duration from bitrate, this may be inaccurate
+Input #0, asf, from 'mmsh://livewmstream-ws.bbc.co.uk.edgestreams.net/reflector:43117?BBC-UID=444ec6a1ba7631ba53383dae61d9d54819d258e64080817404ff6496334ac9aa_n&amp;SSO2-UID=':
+  Metadata:
+    title           : البث التلفزيوني المباشر
+    artist          : BBC Arabic
+    copyright       : (C) 2010 British Broadcasting Corporation
+    comment         : مواعيد البث من العاشرة صباحا إلى العاشرة مساء بتوقيت جريتنش
+    WMFSDKVersion   : 10.00.00.4007
+    WMFSDKNeeded    : 0.0.0.0000
+    IsVBR           : 0
+  Duration: N/A, start: 1524244.962000, bitrate: 223 kb/s
+    Stream #0.0(ara): Audio: wmav2, 44100 Hz, 2 channels, s16, 48 kb/s
+    Stream #0.1(ara): Video: wmv3 (Main), yuv420p, 400x224, 175 kb/s, 25 tbr, 1k tbn, 1k tbc
+[PACKET]
+codec_type=audio
+stream_index=0
+pts=1524246024
+pts_time=1524246.024000 
+dts=1524246024
+dts_time=1524246.024000 
+duration=185
+duration_time=0.185000 
+size=1115.000000 
+pos=7019
+flags=K
+[/PACKET]
+[PACKET]
+codec_type=audio
+stream_index=0
+pts=1524246151
+pts_time=1524246.151000 
+dts=1524246151
+dts_time=1524246.151000 
+duration=185
+duration_time=0.185000 
+size=1115.000000 
+pos=12795
+flags=K
+```
+
+當啟用顯示封包資訊的功能後，ffprobe 指令就不會在印完描述資訊就停下來，它會接著印出 AVPacket 內的訊息：
+
+ * codec_type：顯示此 AVPacket 是 audio 或 video
+ * stream_index：此 AVPacket 是由哪一個 steam 取出的
+ * pts：此 AVPacket 應播放的時間（pts_time 即為將 pts 轉換成秒的時間，它們的關係非簡單的 1/1000000，實際上得配合 time_base 參數一起換算）
+ * dts：此 AVPacket 解譯時記錄的時間（dts_time 的算法與 pts -> pts_time 相同）
+ * duration：為播放時，此 AVPacket 應出現的時間。
+ * size：此 AVPacket 內影音資料未解譯前的大小。
+ * pos：此 AVPacket 的位置。以靜態檔案比喻就是檔案的第 n 個 byte。
+ * flags：此 AVPacket 的屬性資料。
+
+```
+[PACKET]
+codec_type=audio
+stream_index=0
+pts=1524246024
+pts_time=1524246.024000 
+dts=1524246024
+dts_time=1524246.024000 
+duration=185
+duration_time=0.185000 
+size=1115.000000 
+pos=7019
+flags=K
+[/PACKET]
+```
