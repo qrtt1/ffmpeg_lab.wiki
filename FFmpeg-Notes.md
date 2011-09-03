@@ -128,7 +128,7 @@ rtsp://aaa.bbb.ccc/ddd.eee?fff=ggg.asf
 才能讓 FFmpeg 工具（與 libavformat）正確地處理它。眼尖的讀者可能發現，先前沒有出現 rtsp，為什麼 mms 也得改成它呢？這是因為 mms 隱含著 rtsp 協定。因此，您也可以嘗試 rtsp 串流伺服器是否能支援這種協定。
 
 
-ffprobe 實際偵測的結果如下：
+### ffprobe 結果識讀
 
 ```
 ﻿$ ffprobe.exe rtsp://yayin.canlitv.com/TV52
