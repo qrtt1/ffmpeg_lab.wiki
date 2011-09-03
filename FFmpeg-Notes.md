@@ -31,7 +31,7 @@ ffmpeg.exe  ffprobe.exe
 
 以先前的 configuration 參數，我們產生出 ffmpeg.exe 與 ffprobe.exe 二個執行檔。您可以利用 ffmpeg.exe 對影音資料進行處理，而 ffprobe.exe 能用來查詢影音資料的描述訊息(metadata)與實際封包的描述訊息。
 
-## 影音資料分析工具 ffprobe
+# 影音資料分析工具 ffprobe
 
 當執行 ffprobe.exe 不加任何參數時，你會看到下列訊息：
 
@@ -58,3 +58,71 @@ Use -h to get full help or, even better, run 'man ffprobe'.
 訊息內包含編譯時的參數，與指令的格式。最重要的部分：他提議您使用 -h 指令查閱更完整的參數。
 以分析媒體資料來說，我們有些常用的參數，將會在後續的段落介紹給您。
 
+## 查詢 ffprobe 支援的協定
+
+ffprobe 支援的協定就是 libavformat 內定義如何讀寫資料來源的實作。您可以使用 -protocols 參數查詢目前安裝版本能支援的協定：
+
+```
+﻿$ ffprobe.exe -protocols
+ffprobe version 0.8.2.git, Copyright (c) 2007-2011 the FFmpeg developers
+  built on Sep  3 2011 11:03:46 with gcc 4.5.2
+  configuration: --prefix=/opt/ffmpeg --disable-yasm --disable-doc --disable-bzl
+ib --disable-ffserver --disable-avconv --disable-avdevice --disable-filters --di
+sable-encoders --enable-memalign-hack --extra-cflags=-fno-common --disable-bsfs
+--disable-muxers --enable-w32threads
+  libavutil    51. 14. 0 / 51. 14. 0
+  libavcodec   53. 12. 0 / 53. 12. 0
+  libavformat  53. 10. 0 / 53. 10. 0
+  libavfilter   2. 37. 0 /  2. 37. 0
+  libswscale    2.  0. 0 /  2.  0. 0
+Supported file protocols:
+I.. = Input  supported
+.O. = Output supported
+..S = Seek   supported
+FLAGS NAME
+-----
+I..   applehttp
+I.S   concat
+I..   crypto
+IOS   file
+IO.   gopher
+IOS   http
+I..   mmsh
+I..   mmst
+.O.   md5
+IO.   pipe
+IO.   rtmp
+IO.   rtp
+IO.   tcp
+IO.   udp
+
+Administrator@mychat-032f5730 /opt/ffmpeg/bin
+$
+```
+
+其中常用的為 mmsh 與 mmst 以及 http。另外 rtmp 由於 flash 常用其做為串流編碼的服務，也算是常見的協定。當您要給 FFmpeg 工具多媒體來源時，它會先檢查是不是靜態的檔案（也就是 file 協定，或不含 file:// 及任何 .*:// 的型式），當不是靜態檔案的情況，會試著去媒合一個適當的協定。多數情況是簡易的字串比對！而比對的對象就是使用 -protocols 列出的那些內容。
+因此，當你收到一個 mms:// 起始的網址，是無法直接給 FFmpeg 工具使用（對使用 libavformat 開啟檔案的方式也一樣），您得換成適當的『字首』。它原本是：
+
+```
+mms://aaa.bbb.ccc/ddd.eee?fff=ggg.asf
+```
+
+您得改寫成：
+
+```
+mmsh://aaa.bbb.ccc/ddd.eee?fff=ggg.asf
+```
+
+或是
+
+```
+mmst://aaa.bbb.ccc/ddd.eee?fff=ggg.asf
+```
+
+或是
+
+```
+rtsp://aaa.bbb.ccc/ddd.eee?fff=ggg.asf
+```
+
+才能讓 FFmpeg 工具（與 libavformat）正確地處理它。眼尖的讀者可能發現，先前沒有出現 rtsp，為什麼 mms 也得改成它呢？這是因為 mms 隱含著 rtsp 協定。因此，您也可以嘗試 rtsp 串流伺服器是否能支援這種協定。
