@@ -4,7 +4,15 @@ FFmpeg 是一個跨平台的多媒體影音處理解決方案。我們能利用�
 * 如果您在尋找使用技巧，可參考 [FFmpeg Tricks You Should Know About] (http://segfault.in/2010/10/ffmpeg-tricks-you-should-know-about/)
 * 如果您想學習函式庫的用法，可前往 [An ffmpeg and SDL Tutorial] (http://dranger.com/ffmpeg/) 觀看，此教學內容其實是 ffplay 的精簡版。
 
-## 在 MSYS 內編譯 FFmpeg
+此文件的主要功能在於記錄如何在 Windows 下編譯 FFmpeg Tools，並示範如何 ffprobe 分析串流資料與提供分析範例。主要內容摘要如下：
+
+* 使用 MSYS 與 MinGW 編譯 FFmpeg
+* 影音資料分析工具 ffprobe
+* 查詢 ffprobe 支援的協定
+* 檢視影音封包內容
+
+
+## 編譯 FFmpeg (MSYS + MinGW)
 
 要在 linux 下編譯 FFmpeg 是相當容易的。在 Windows 下，我們能利用 MSYS + MinGW 環境編譯出基本的 ffmpeg 與 ffprobe 指令。建議使用下列參數：
 
@@ -58,7 +66,7 @@ Use -h to get full help or, even better, run 'man ffprobe'.
 訊息內包含編譯時的參數，與指令的格式。最重要的部分：他提議您使用 -h 指令查閱更完整的參數。
 以分析媒體資料來說，我們有些常用的參數，將會在後續的段落介紹給您。
 
-## 查詢 ffprobe 支援的協定
+### 查詢 ffprobe 支援的協定
 
 ffprobe 支援的協定就是 libavformat 內定義如何讀寫資料來源的實作。您可以使用 -protocols 參數查詢目前安裝版本能支援的協定：
 
@@ -357,170 +365,7 @@ stream_index=2
 stream_index=4
 stream_index=2
 stream_index=2
-stream_index=2
-stream_index=4
-stream_index=4
-stream_index=3
-stream_index=2
-stream_index=2
-stream_index=4
-stream_index=0
-stream_index=2
-stream_index=2
-stream_index=4
-stream_index=2
-stream_index=2
-stream_index=4
-stream_index=4
-stream_index=4
-stream_index=2
-stream_index=2
-stream_index=0
-stream_index=2
-stream_index=2
-stream_index=4
-stream_index=3
-stream_index=4
-stream_index=2
-stream_index=2
-stream_index=0
-stream_index=4
-stream_index=2
-stream_index=2
-stream_index=4
-stream_index=2
-stream_index=2
-stream_index=2
-stream_index=2
-stream_index=2
-stream_index=4
-stream_index=4
-stream_index=3
-stream_index=0
-stream_index=2
-stream_index=2
-stream_index=2
-stream_index=2
-stream_index=4
-stream_index=4
-stream_index=2
-stream_index=2
-stream_index=2
-stream_index=4
-stream_index=0
-stream_index=4
-stream_index=2
-stream_index=3
-stream_index=2
-stream_index=4
-stream_index=0
-stream_index=4
-stream_index=2
-stream_index=2
-stream_index=2
-stream_index=4
-stream_index=2
-stream_index=2
-stream_index=4
-stream_index=0
-stream_index=2
-stream_index=2
-stream_index=3
-stream_index=2
-stream_index=2
-stream_index=4
-stream_index=2
-stream_index=2
-stream_index=2
-stream_index=4
-stream_index=0
-stream_index=2
-stream_index=2
-stream_index=2
-stream_index=2
-stream_index=2
-stream_index=4
-stream_index=2
-stream_index=2
-stream_index=3
-stream_index=4
-stream_index=0
-stream_index=2
-stream_index=2
-stream_index=4
-stream_index=2
-stream_index=2
-stream_index=2
-stream_index=2
-stream_index=0
-stream_index=4
-stream_index=2
-stream_index=2
-stream_index=2
-stream_index=2
-stream_index=4
-stream_index=3
-stream_index=2
-stream_index=2
-stream_index=2
-stream_index=4
-stream_index=0
-stream_index=4
-stream_index=2
-stream_index=2
-stream_index=2
-stream_index=2
-stream_index=2
-stream_index=4
-stream_index=0
-stream_index=2
-stream_index=2
-stream_index=4
-stream_index=3
-stream_index=2
-stream_index=2
-stream_index=4
-stream_index=2
-stream_index=2
-stream_index=4
-stream_index=0
-stream_index=2
-stream_index=2
-stream_index=4
-stream_index=2
-stream_index=2
-stream_index=4
-stream_index=2
-stream_index=2
-stream_index=3
-stream_index=4
-stream_index=0
-stream_index=2
-stream_index=2
-stream_index=2
-stream_index=2
-stream_index=4
-stream_index=4
-stream_index=0
-stream_index=2
-stream_index=2
-stream_index=2
-stream_index=2
-stream_index=2
-stream_index=4
-stream_index=4
-stream_index=3
-stream_index=2
-stream_index=2
-stream_index=4
-stream_index=0
-stream_index=2
-stream_index=2
-stream_index=2
-stream_index=2
-stream_index=4
-stream_index=4
-stream_index=2
+
 ```
 
 
@@ -571,21 +416,6 @@ Input #0, asf, from 'mmsh://media.uvcm.eu/maya4ok':
 stream_index=9
 stream_index=8
 stream_index=9
-stream_index=9
-stream_index=9
-stream_index=8
-stream_index=9
-stream_index=9
-stream_index=9
-stream_index=9
-stream_index=9
-stream_index=9
-stream_index=8
-stream_index=9
-stream_index=9
-stream_index=9
-stream_index=9
-stream_index=8
 stream_index=9
 stream_index=9
 stream_index=9
