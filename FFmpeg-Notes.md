@@ -9,7 +9,7 @@ FFmpeg 是一個跨平台的多媒體影音處理解決方案。我們能利用�
 * 使用 MSYS 與 MinGW 編譯 FFmpeg
 * 影音資料分析工具 ffprobe
 * 查詢 ffprobe 支援的協定
-* 檢視影音封包內容
+* 檢視影音封包內容與案例分析
 
 
 ## 編譯 FFmpeg (MSYS + MinGW)
@@ -369,7 +369,7 @@ stream_index=2
 ```
 
 
-### CASE STUDY：傳回品質不佳的 stream
+## CASE STUDY：傳回品質不佳的 stream
 
 先前提過的 mms 系列的實作會要求串流伺服器回傳所有的串流，但並不是所有的伺服器會回傳全部。這個例子恰好回傳最後一組影音串流，剛好為品質最差的那一組：
 
@@ -430,7 +430,7 @@ stream_index=9
 stream_index=9
 ```
 
-### CASE STUDY 消失的 pts
+## CASE STUDY：消失的 pts
 
 這個例子裡，你會看到影像串流不包含 pts，這會影響到播放器實作是否有處理這個問題。在不含 pts 的情況下，通常會採用 dts 取代。若沒處理，那很可能播出來的情況是只有聲音沒有影像。因為即使解出了 Video Frame 也不知該在什麼時候畫出來。
 
