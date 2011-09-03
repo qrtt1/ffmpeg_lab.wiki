@@ -293,3 +293,232 @@ pos=7019
 flags=K
 [/PACKET]
 ```
+
+## CASE STUDY：過多串流封包
+
+libavformat 內對於 mms 一類的實作，在 stream selection 部分並沒有真的做出來。目前（至少到2011/09/03為止），它在向串流伺服器送出的 stream selection 是選擇全部的串流。所以你會看到下列例子的情況。
+我僅需要知道串流伺服器吐回了哪些 stream，所以我只接 stream_index 那行。過多的封包會影響效率，特別是在行動裝置上，或是您搭配的網路卡、無線網路也是依賴軟體的方式接收資料時，那就會佔用 CPU 資源，讓您用在解譯影音資料時無法佔據大部分的 CPU 時間。
+
+假設我們的播放器為 ffplay。它目前選擇音影串流的規則會選到最後一組。也就是實際上會被播放出來的只有 stream_index 3 與 4。
+
+```
+qty:~ qrtt1$ ffprobe -show_packets 'rtsp://a630.l2038549484.c20385.n.lm.akamaistream.net/D/630/20385/v0001/reflector:49484' | grep stream_index| head -n 200 
+ffprobe version 0.8.2, Copyright (c) 2007-2011 the FFmpeg developers
+  built on Aug 16 2011 23:33:05 with gcc 4.2.1 (Apple Inc. build 5666) (dot 3)
+  configuration: --disable-doc --disable-ffserver --disable-muxers --disable-avdevice 
+  --disable-postproc --disable-avfilter --disable-bsfs --disable-filters --disable-devices 
+  --disable-encoders --disable-asm --disable-bzlib --disable-zlib --prefix=/opt/ffmpeg
+  libavutil    51.  9. 1 / 51.  9. 1
+  libavcodec   53.  7. 0 / 53.  7. 0
+  libavformat  53.  4. 0 / 53.  4. 0
+  libswscale    2.  0. 0 /  2.  0. 0
+[rtsp @ 0x10104e000] method SETUP failed: 461 Unsupported Transport
+[wmv3 @ 0x101064c00] Extra data: 8 bits left, value: 0
+[wmv3 @ 0x101069400] Extra data: 8 bits left, value: 0
+[rtsp @ 0x10104e000] max_analyze_duration 5000000 reached at 5184000
+[rtsp @ 0x10104e000] Estimating duration from bitrate, this may be inaccurate
+Input #0, rtsp, from 'rtsp://a630.l2038549484.c20385.n.lm.akamaistream.net/D/630/20385/v0001/reflector:49484':
+  Metadata:
+    title           : <No Title>
+    artist          : Fairfax County Government VA
+    copyright       : 2011
+    WMFSDKVersion   : 11.0.5721.5275
+    WMFSDKNeeded    : 0.0.0.0000
+    IsVBR           : 0
+  Duration: 00:00:00.00, start: 222870.463000, bitrate: 311 kb/s
+    Stream #0.0: Audio: wmav2, 32000 Hz, 2 channels, s16, 32 kb/s
+    Stream #0.1: Data: [0][0][0][0] / 0x0000
+    Stream #0.2: Video: wmv3 (Main), yuv420p, 320x240, 241 kb/s, 29.97 tbr, 1k tbn, 1k tbc
+    Stream #0.3: Audio: wmav2, 16000 Hz, 1 channels, s16, 10 kb/s
+    Stream #0.4: Video: wmv3 (Main), yuv420p, 160x120, 28 kb/s, 14.99 tbr, 1k tbn, 1k tbc
+Unsupported codec with id 0 for input stream 1
+
+stream_index=2
+stream_index=4
+stream_index=2
+stream_index=2
+stream_index=2
+stream_index=2
+stream_index=4
+stream_index=2
+stream_index=3
+stream_index=0
+stream_index=4
+stream_index=4
+stream_index=2
+stream_index=2
+stream_index=2
+stream_index=2
+stream_index=2
+stream_index=4
+stream_index=0
+stream_index=2
+stream_index=2
+stream_index=4
+stream_index=2
+stream_index=2
+stream_index=2
+stream_index=4
+stream_index=4
+stream_index=3
+stream_index=2
+stream_index=2
+stream_index=4
+stream_index=0
+stream_index=2
+stream_index=2
+stream_index=4
+stream_index=2
+stream_index=2
+stream_index=4
+stream_index=4
+stream_index=4
+stream_index=2
+stream_index=2
+stream_index=0
+stream_index=2
+stream_index=2
+stream_index=4
+stream_index=3
+stream_index=4
+stream_index=2
+stream_index=2
+stream_index=0
+stream_index=4
+stream_index=2
+stream_index=2
+stream_index=4
+stream_index=2
+stream_index=2
+stream_index=2
+stream_index=2
+stream_index=2
+stream_index=4
+stream_index=4
+stream_index=3
+stream_index=0
+stream_index=2
+stream_index=2
+stream_index=2
+stream_index=2
+stream_index=4
+stream_index=4
+stream_index=2
+stream_index=2
+stream_index=2
+stream_index=4
+stream_index=0
+stream_index=4
+stream_index=2
+stream_index=3
+stream_index=2
+stream_index=4
+stream_index=0
+stream_index=4
+stream_index=2
+stream_index=2
+stream_index=2
+stream_index=4
+stream_index=2
+stream_index=2
+stream_index=4
+stream_index=0
+stream_index=2
+stream_index=2
+stream_index=3
+stream_index=2
+stream_index=2
+stream_index=4
+stream_index=2
+stream_index=2
+stream_index=2
+stream_index=4
+stream_index=0
+stream_index=2
+stream_index=2
+stream_index=2
+stream_index=2
+stream_index=2
+stream_index=4
+stream_index=2
+stream_index=2
+stream_index=3
+stream_index=4
+stream_index=0
+stream_index=2
+stream_index=2
+stream_index=4
+stream_index=2
+stream_index=2
+stream_index=2
+stream_index=2
+stream_index=0
+stream_index=4
+stream_index=2
+stream_index=2
+stream_index=2
+stream_index=2
+stream_index=4
+stream_index=3
+stream_index=2
+stream_index=2
+stream_index=2
+stream_index=4
+stream_index=0
+stream_index=4
+stream_index=2
+stream_index=2
+stream_index=2
+stream_index=2
+stream_index=2
+stream_index=4
+stream_index=0
+stream_index=2
+stream_index=2
+stream_index=4
+stream_index=3
+stream_index=2
+stream_index=2
+stream_index=4
+stream_index=2
+stream_index=2
+stream_index=4
+stream_index=0
+stream_index=2
+stream_index=2
+stream_index=4
+stream_index=2
+stream_index=2
+stream_index=4
+stream_index=2
+stream_index=2
+stream_index=3
+stream_index=4
+stream_index=0
+stream_index=2
+stream_index=2
+stream_index=2
+stream_index=2
+stream_index=4
+stream_index=4
+stream_index=0
+stream_index=2
+stream_index=2
+stream_index=2
+stream_index=2
+stream_index=2
+stream_index=4
+stream_index=4
+stream_index=3
+stream_index=2
+stream_index=2
+stream_index=4
+stream_index=0
+stream_index=2
+stream_index=2
+stream_index=2
+stream_index=2
+stream_index=4
+stream_index=4
+stream_index=2
+```
