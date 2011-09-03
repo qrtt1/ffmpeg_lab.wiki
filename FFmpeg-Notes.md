@@ -126,3 +126,87 @@ rtsp://aaa.bbb.ccc/ddd.eee?fff=ggg.asf
 ```
 
 才能讓 FFmpeg 工具（與 libavformat）正確地處理它。眼尖的讀者可能發現，先前沒有出現 rtsp，為什麼 mms 也得改成它呢？這是因為 mms 隱含著 rtsp 協定。因此，您也可以嘗試 rtsp 串流伺服器是否能支援這種協定。
+
+
+ffprobe 實際偵測的結果如下：
+
+```
+﻿$ ffprobe.exe rtsp://yayin.canlitv.com/TV52
+ffprobe version 0.8.2.git, Copyright (c) 2007-2011 the FFmpeg developers
+  built on Sep  3 2011 11:03:46 with gcc 4.5.2
+  configuration: --prefix=/opt/ffmpeg --disable-yasm --disable-doc --disable-bzl
+ib --disable-ffserver --disable-avconv --disable-avdevice --disable-filters --di
+sable-encoders --enable-memalign-hack --extra-cflags=-fno-common --disable-bsfs
+--disable-muxers --enable-w32threads
+  libavutil    51. 14. 0 / 51. 14. 0
+  libavcodec   53. 12. 0 / 53. 12. 0
+  libavformat  53. 10. 0 / 53. 10. 0
+  libavfilter   2. 37. 0 /  2. 37. 0
+  libswscale    2.  0. 0 /  2.  0. 0
+[rtsp @ 003d9f20] UDP timeout, retrying with TCP
+[rtsp @ 003d9f20] method SETUP failed: 454 Session Not Found
+[rtsp @ 003d9f20] Could not find codec parameters (Data: none)
+[rtsp @ 003d9f20] Estimating duration from bitrate, this may be inaccurate
+Input #0, rtsp, from 'rtsp://yayin.canlitv.com/TV52':
+  Metadata:
+    title           : <No Title>
+    WMFSDKVersion   : 9.00.00.4509
+    WMFSDKNeeded    : 0.0.0.0000
+    IsVBR           : 0
+  Duration: 00:00:00.00, start: 5.000000, bitrate: 391 kb/s
+    Stream #0.0: Audio: wmav2 (a[1][0][0] / 0x0161), 48000 Hz, 2 channels, s16,
+64 kb/s
+    Stream #0.1: Data: none
+    Stream #0.2: Video: wmv3 (Main) (WMV3 / 0x33564D57), yuv420p, 320x240, 327 k
+b/s, 1k tbr, 1k tbn, 1k tbc
+Unsupported codec with id 0 for input stream 1
+﻿$ ffprobe.exe rtsp://yayin.canlitv.com/TV52
+ffprobe version 0.8.2.git, Copyright (c) 2007-2011 the FFmpeg developers
+  built on Sep  3 2011 11:03:46 with gcc 4.5.2
+  configuration: --prefix=/opt/ffmpeg --disable-yasm --disable-doc --disable-bzl
+ib --disable-ffserver --disable-avconv --disable-avdevice --disable-filters --di
+sable-encoders --enable-memalign-hack --extra-cflags=-fno-common --disable-bsfs
+--disable-muxers --enable-w32threads
+  libavutil    51. 14. 0 / 51. 14. 0
+  libavcodec   53. 12. 0 / 53. 12. 0
+  libavformat  53. 10. 0 / 53. 10. 0
+  libavfilter   2. 37. 0 /  2. 37. 0
+  libswscale    2.  0. 0 /  2.  0. 0
+[rtsp @ 003d9f20] UDP timeout, retrying with TCP
+[rtsp @ 003d9f20] method SETUP failed: 454 Session Not Found
+[rtsp @ 003d9f20] Could not find codec parameters (Data: none)
+[rtsp @ 003d9f20] Estimating duration from bitrate, this may be inaccurate
+Input #0, rtsp, from 'rtsp://yayin.canlitv.com/TV52':
+  Metadata:
+    title           : <No Title>
+    WMFSDKVersion   : 9.00.00.4509
+    WMFSDKNeeded    : 0.0.0.0000
+    IsVBR           : 0
+  Duration: 00:00:00.00, start: 5.000000, bitrate: 391 kb/s
+    Stream #0.0: Audio: wmav2 (a[1][0][0] / 0x0161), 48000 Hz, 2 channels, s16,
+64 kb/s
+    Stream #0.1: Data: none
+    Stream #0.2: Video: wmv3 (Main) (WMV3 / 0x33564D57), yuv420p, 320x240, 327 k
+b/s, 1k tbr, 1k tbn, 1k tbc
+Unsupported codec with id 0 for input stream 1
+```
+
+而作為分析的工具，您至少可以得到影音串流的索引值(stream_index)：
+
+```
+Input #0, rtsp, from 'rtsp://yayin.canlitv.com/TV52':
+  Metadata:
+    title           : <No Title>
+    WMFSDKVersion   : 9.00.00.4509
+    WMFSDKNeeded    : 0.0.0.0000
+    IsVBR           : 0
+  Duration: 00:00:00.00, start: 5.000000, bitrate: 391 kb/s
+    Stream #0.0: Audio: wmav2 (a[1][0][0] / 0x0161), 48000 Hz, 2 channels, s16,
+64 kb/s
+    Stream #0.1: Data: none
+    Stream #0.2: Video: wmv3 (Main) (WMV3 / 0x33564D57), yuv420p, 320x240, 327 k
+b/s, 1k tbr, 1k tbn, 1k tbc
+```
+由此資料，我們可以讀出。有一個 Audio 串流，在索引 0 的位置，codec 為 wmav2。它的取樣頻率為 48000 Hz，共 2 聲道，而格式為 PCM singed 16 bits。另外，有一個 Video 串流在索引 2 的位置，codec 為 wmv3 並加註為 Main Profile。影像解析度為 320x240、bitrate 為 327 kb/s，資料格式為 yuv420p。
+
+
