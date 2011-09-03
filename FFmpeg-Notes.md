@@ -17,3 +17,16 @@ FFmpeg 是一個跨平台的多媒體影音處理解決方案。我們能利用�
 --extra-cflags=-fno-common --disable-bsfs \
 --disable-muxers --enable-w32threads
 ```
+
+
+並使用 make install 進行編譯與安裝。安裝完成後，您可以在 /opt/ffmpeg 下找到執行檔：
+
+```
+﻿$ cd /opt/ffmpeg/bin/
+
+Administrator@mychat-032f5730 /opt/ffmpeg/bin
+$ ls
+ffmpeg.exe  ffprobe.exe
+```
+
+以先前的 configuration 參數，我們產生出 ffmpeg.exe 與 ffprobe.exe 二個執行檔。您可以利用 ffmpeg.exe 對影音資料進行處理，而 ffprobe.exe 能用來查詢影音資料的描述訊息(metadata)與實際封包的描述訊息。
