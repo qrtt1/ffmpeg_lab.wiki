@@ -522,3 +522,80 @@ stream_index=4
 stream_index=4
 stream_index=2
 ```
+
+
+### CASE STUDY：傳回品質不佳的 stream
+
+先前提過的 mms 系列的實作會要求串流伺服器回傳所有的串流，但並不是所有的伺服器會回傳全部。這個例子恰好回傳最後一組影音串流，剛好為品質最差的那一組：
+
+```
+qty:~ qrtt1$ ffprobe -show_packets mmsh://media.uvcm.eu/maya4ok |grep stream_index|head -n 30
+ffprobe version 0.8.2, Copyright (c) 2007-2011 the FFmpeg developers
+  built on Aug 16 2011 23:33:05 with gcc 4.2.1 (Apple Inc. build 5666) (dot 3)
+  configuration: --disable-doc --disable-ffserver --disable-muxers --disable-avdevice --disable-postproc --disable-avfilter --disable-bsfs --disable-filters --disable-devices --disable-encoders --disable-asm --disable-bzlib --disable-zlib --prefix=/opt/ffmpeg
+  libavutil    51.  9. 1 / 51.  9. 1
+  libavcodec   53.  7. 0 / 53.  7. 0
+  libavformat  53.  4. 0 / 53.  4. 0
+  libswscale    2.  0. 0 /  2.  0. 0
+[wmv3 @ 0x10107de00] Extra data: 8 bits left, value: 0
+[wmv3 @ 0x101080200] Extra data: 8 bits left, value: 0
+[wmv3 @ 0x101082600] Extra data: 8 bits left, value: 0
+[wmv3 @ 0x101084a00] Extra data: 8 bits left, value: 0
+[wmv3 @ 0x101089200] Extra data: 8 bits left, value: 0
+[asf @ 0x10104e000] max_analyze_duration 5000000 reached at 5120000
+[asf @ 0x10104e000] Estimating duration from bitrate, this may be inaccurate
+Input #0, asf, from 'mmsh://media.uvcm.eu/maya4ok':
+  Metadata:
+    WM/ParentalRating: Uploaded by: www.evangelist-online.net
+    Uploaded by     : www.evangelist-online.net
+    WMFSDKVersion   : 11.0.6002.18049
+    WMFSDKNeeded    : 0.0.0.0000
+    IsVBR           : 0
+    genre           : Христианское ТВ "Библейский маяк"
+    title           : "Jesus, ich liebe Dich"
+    artist          : "Anja Schraal & Kinder"
+    copyright       : Anja Schraal
+    comment         : "Музыкальная коллекция"
+  Duration: N/A, start: 18.491000, bitrate: 1731 kb/s
+    Stream #0.0: Audio: wmav2, 44100 Hz, 2 channels, s16, 128 kb/s
+    Stream #0.1: Audio: wmav2, 48000 Hz, 2 channels, s16, 96 kb/s
+    Stream #0.2: Audio: wmav2, 44100 Hz, 2 channels, s16, 80 kb/s
+    Stream #0.3: Audio: wmav2, 44100 Hz, 2 channels, s16, 31 kb/s
+    Stream #0.4: Video: wmv3 (Main), yuv420p, 640x480, 864 kb/s, 1k tbr, 1k tbn, 1k tbc
+    Stream #0.5: Video: wmv3 (Main), yuv420p, 384x288, 240 kb/s, 1k tbr, 1k tbn, 1k tbc
+    Stream #0.6: Video: wmv3 (Main), yuv420p, 384x288, 158 kb/s, 1k tbr, 1k tbn, 1k tbc
+    Stream #0.7: Video: wmv3 (Main), yuv420p, 384x288, 84 kb/s, 1k tbr, 1k tbn, 1k tbc
+    Stream #0.8: Audio: wmav2, 8000 Hz, 2 channels, s16, 12 kb/s
+    Stream #0.9: Video: wmv3 (Main), yuv420p, 192x144, 36 kb/s, 12.50 tbr, 1k tbn, 1k tbc
+
+stream_index=9
+stream_index=8
+stream_index=9
+stream_index=9
+stream_index=9
+stream_index=8
+stream_index=9
+stream_index=9
+stream_index=9
+stream_index=9
+stream_index=9
+stream_index=9
+stream_index=8
+stream_index=9
+stream_index=9
+stream_index=9
+stream_index=9
+stream_index=8
+stream_index=9
+stream_index=9
+stream_index=9
+stream_index=9
+stream_index=8
+stream_index=9
+stream_index=9
+stream_index=9
+stream_index=9
+stream_index=8
+stream_index=9
+stream_index=9
+```
