@@ -599,3 +599,54 @@ stream_index=8
 stream_index=9
 stream_index=9
 ```
+
+### CASE STUDY 消失的 pts
+
+這個例子裡，你會看到影像串流不包含 pts，這會影響到播放器實作是否有處理這個問題。在不含 pts 的情況下，通常會採用 dts 取代。若沒處理，那很可能播出來的情況是只有聲音沒有影像。因為即使解出了 Video Frame 也不知該在什麼時候畫出來。
+
+```
+qty:~ qrtt1$ ffprobe -show_packets mmsh://72.13.81.34/16931 | head -n 30
+ffprobe version 0.8.2, Copyright (c) 2007-2011 the FFmpeg developers
+  built on Aug 16 2011 23:33:05 with gcc 4.2.1 (Apple Inc. build 5666) (dot 3)
+  configuration: --disable-doc --disable-ffserver --disable-muxers --disable-avdevice --disable-postproc --disable-avfilter --disable-bsfs --disable-filters --disable-devices --disable-encoders --disable-asm --disable-bzlib --disable-zlib --prefix=/opt/ffmpeg
+  libavutil    51.  9. 1 / 51.  9. 1
+  libavcodec   53.  7. 0 / 53.  7. 0
+  libavformat  53.  4. 0 / 53.  4. 0
+  libswscale    2.  0. 0 /  2.  0. 0
+[asf @ 0x10104e000] max_analyze_duration 5000000 reached at 5000000
+[asf @ 0x10104e000] Estimating duration from bitrate, this may be inaccurate
+Input #0, asf, from 'mmsh://72.13.81.34/16931':
+  Metadata:
+    WMFSDKVersion   : 11.0.5721.5251
+    WMFSDKNeeded    : 0.0.0.0000
+    IsVBR           : 0
+  Duration: N/A, start: 286.213000, bitrate: 245 kb/s
+    Stream #0.0: Audio: wmav2, 16000 Hz, 1 channels, s16, 12 kb/s
+    Stream #0.1: Video: vc1 (Advanced), yuv420p, 400x300, 233 kb/s, 8 fps, 8 tbr, 1k tbn, 8 tbc
+[PACKET]
+codec_type=video
+stream_index=1
+pts=N/A
+pts_time=N/A
+dts=290356
+dts_time=290.356000 
+duration=125
+duration_time=0.125000 
+size=3178.000000 
+pos=5105
+flags=K
+[/PACKET]
+[PACKET]
+codec_type=video
+stream_index=1
+pts=N/A
+pts_time=N/A
+dts=290456
+dts_time=290.456000 
+duration=125
+duration_time=0.125000 
+size=2642.000000 
+pos=9437
+flags=_
+[/PACKET]
+```
