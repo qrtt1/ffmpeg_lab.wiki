@@ -11,6 +11,8 @@ FFmpeg 是一個跨平台的多媒體影音處理解決方案。我們能利用�
 * 查詢 ffprobe 支援的協定
 * 檢視影音封包內容與案例分析
 
+如果您手邊沒有編譯環境，需要預先編譯版本，可以由此下載：[prebuilt ffmpeg tools](https://github.com/qrtt1/ffmpeg_lab/zipball/e9956d4257a42e2c11dbb57b5cf59db193e38432)
+
 
 ## 編譯 FFmpeg (MSYS + MinGW)
 
