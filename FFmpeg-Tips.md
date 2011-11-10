@@ -1,5 +1,12 @@
-cut video
+## Cut Video
 
 ```
 ffmpeg -i input.flv -acodec copy -vcodec copy -ss 00:03:00:00 output.flv
 ```
+
+## Dump Stream
+
+```
+ffmpeg -i mmsh://72.13.93.186/campcartoon -acodec copy -vcodec copy output.asf
+```
+
