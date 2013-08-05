@@ -19,3 +19,13 @@ mplayer -dumpstream mms://something_in_the_streams -dumpfile saved_streams.asf
 ```
 ffmpeg -i video.mp4 -vn -acodec copy audio_only.m4a
 ```
+
+## Get Image
+
+```
+ffmpeg -vframes 1 -i [URL] -timelimit 60 -f image2 [IMAGE.PNG]
+```
+
+```
+ffmpeg -vframes 1 -ss [SECONDS OR TIME_FORMAT] -i [URL] -timelimit 60 -f image2 [IMAGE.PNG]
+```
