@@ -29,3 +29,26 @@ ffmpeg -vframes 1 -i [URL] -timelimit 60 -f image2 [IMAGE.PNG]
 ```
 ffmpeg -vframes 1 -ss [SECONDS OR TIME_FORMAT] -i [URL] -timelimit 60 -f image2 [IMAGE.PNG]
 ```
+
+
+--
+
+## MP4 Transcode Tips
+
+from http://stackoverflow.com/questions/8616855/how-to-output-fragmented-mp4-with-ffmpeg/9734251#9734251
+
+```
+ffmpeg -re -i sample.mp4 -g 52 \
+-acodec copy -vcodec copy \
+-f mp4 -movflags frag_keyframe+empty_moov \
+output.mp4
+```
+
+move `moov` to the head of the mp4 file
+
+```
+ffmpeg -i sample.mp4 \
+-acodec copy -vcodec copy \
+-f mp4 -movflags frag_keyframe+empty_moov \
+output.mp4
+```
