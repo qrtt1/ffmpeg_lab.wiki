@@ -40,7 +40,7 @@ from http://stackoverflow.com/questions/8616855/how-to-output-fragmented-mp4-wit
 ```
 ffmpeg -re -i sample.mp4 -g 52 \
 -acodec copy -vcodec copy \
--f mp4 -movflags frag_keyframe+empty_moov \
+-f mp4 -movflags frag_keyframe+empty_moov+default_base_moof \
 output.mp4
 ```
 
@@ -49,6 +49,6 @@ move `moov` to the head of the mp4 file
 ```
 ffmpeg -i sample.mp4 \
 -acodec copy -vcodec copy \
--f mp4 -movflags frag_keyframe+empty_moov \
+-f mp4 -movflags frag_keyframe+empty_moov+default_base_moof \
 output.mp4
 ```
