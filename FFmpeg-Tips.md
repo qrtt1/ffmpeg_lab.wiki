@@ -4,6 +4,12 @@
 ffmpeg -i input.flv -acodec copy -vcodec copy -ss 00:03:00:00 output.flv
 ```
 
+using `-t` to give a duration in seconds
+
+```
+ffmpeg -i input.flv -acodec copy -vcodec copy -ss 00:03:00:00 -t 60 output.flv
+```
+
 ## Dump Stream
 
 ```
